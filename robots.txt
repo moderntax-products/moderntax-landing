@@ -11,3 +11,4 @@ Disallow: /walkthrough-thanks
 Disallow: /.github/
 
 Sitemap: https://moderntax.io/sitemap.xml
+Sitemap: https://moderntax.io/blog/sitemap.xml

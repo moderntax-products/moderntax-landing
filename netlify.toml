@@ -67,3 +67,37 @@
   from = "/employment-verify/*"
   to = "/.netlify/functions/employment-verify/:splat"
   status = 200
+
+# Blog and founder essays (portal CMS, written and published from
+# portal.moderntax.io/admin/cms). The portal renders the pages; these
+# rewrites serve them at moderntax.io so the URL stays on this domain and a
+# publish needs no site deploy. /_next/* carries the pages' Next.js assets.
+[[redirects]]
+  from = "/blog"
+  to = "https://portal.moderntax.io/blog"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/blog/*"
+  to = "https://portal.moderntax.io/blog/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/founder-essays"
+  to = "https://portal.moderntax.io/founder-essays"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/founder-essays/*"
+  to = "https://portal.moderntax.io/founder-essays/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/_next/*"
+  to = "https://portal.moderntax.io/_next/:splat"
+  status = 200
+  force = true
