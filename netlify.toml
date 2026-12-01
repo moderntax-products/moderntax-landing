@@ -101,3 +101,32 @@
   to = "https://portal.moderntax.io/_next/:splat"
   status = 200
   force = true
+
+# Analytics for the proxied blog/essay pages. The portal's root layout loads
+# Vercel Web Analytics and Speed Insights from per-project paths and posts
+# page views to its own collector, all relative to the page's host. On
+# moderntax.io those paths must reach the portal too (they 404'd otherwise).
+# If Vercel ever changes the two hashed paths, update them here.
+[[redirects]]
+  from = "/65b30e0b4b97de60/*"
+  to = "https://portal.moderntax.io/65b30e0b4b97de60/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/613aad586f43b021/*"
+  to = "https://portal.moderntax.io/613aad586f43b021/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/analytics/track"
+  to = "https://portal.moderntax.io/api/analytics/track"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/env-switch"
+  to = "https://portal.moderntax.io/api/env-switch"
+  status = 200
+  force = true
