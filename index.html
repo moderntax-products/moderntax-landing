@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add('js')</script>
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>ModernTax — The Lender Compliance Platform</title>
 <meta name="description" content="The lender compliance platform for commercial and SBA lenders: borrower screening, IRS-of-record verification, Quality of Earnings, post-close monitoring and recovery — in one portal and API." />
@@ -11,6 +13,7 @@
 <meta property="og:title" content="ModernTax — The Lender Compliance Platform" />
 <meta property="og:description" content="The lender compliance platform for commercial and SBA lenders: borrower screening, IRS-of-record verification, Quality of Earnings, post-close monitoring and recovery — in one portal and API." />
 <meta property="og:url" content="https://moderntax.io/" />
+<meta property="og:image" content="https://moderntax.io/og.png">
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="ModernTax — The Lender Compliance Platform" />
 <meta name="twitter:description" content="The lender compliance platform for commercial and SBA lenders: borrower screening, IRS-of-record verification, Quality of Earnings, post-close monitoring and recovery — in one portal and API." />
@@ -32,7 +35,7 @@
     --ink-3:        oklch(52% 0.012 60);
     --ink-4:        oklch(68% 0.010 60);
 
-    /* accent — overridable via tweak */
+    /* accent */
     --accent:       oklch(48% 0.13 155);   /* moss green */
     --accent-ink:   oklch(28% 0.10 155);
     --accent-soft:  oklch(94% 0.04 155);
@@ -796,47 +799,16 @@
   a:hover .arrow, button:hover .arrow { transform: translateX(3px); }
 
   /* fade-in on scroll */
-  .reveal {
+  .js .reveal {
     opacity: 0;
     transform: translateY(14px);
     transition: opacity .9s ease, transform .9s ease;
   }
-  .reveal.in {
+  .js .reveal.in {
     opacity: 1;
     transform: none;
   }
 
-  /* tweaks panel */
-  .tw {
-    position: fixed; right: 16px; bottom: 16px; z-index: 200;
-    background: var(--surface);
-    border: 1px solid var(--rule);
-    border-radius: 14px;
-    padding: 14px;
-    width: 240px;
-    box-shadow: 0 10px 30px -10px rgba(0,0,0,.18);
-    display: none;
-    font-size: 13px;
-  }
-  .tw.show { display: block; }
-  .tw h6 {
-    font-family: var(--mono); font-size: 11px;
-    color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.1em;
-    margin: 0 0 10px; font-weight: 500;
-  }
-  .tw .row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-  .swatches { display: flex; gap: 6px; }
-  .swatch {
-    width: 22px; height: 22px; border-radius: 50%;
-    border: 1.5px solid var(--rule);
-    cursor: pointer;
-  }
-  .swatch.sel { box-shadow: 0 0 0 2px var(--ink); }
-  .toggle-btn {
-    border: 1px solid var(--rule); padding: 4px 10px; border-radius: 999px;
-    font-size: 12px;
-  }
-  .toggle-btn.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 
   /* ─────────────────────────  USE CASE ROW  ───────────────────────── */
   .uc-list { border-top: 1px solid var(--rule); }
@@ -933,7 +905,6 @@
           </div>
         </div>
         <a href="/plans">Plans</a>
-        <a href="/blog">Blog</a>
       </nav>
       <div class="gnav-cta">
         <a href="https://portal.moderntax.io/login" class="gsignin">Sign in</a>
@@ -964,8 +935,6 @@
       <a href="https://portal.moderntax.io/sandbox">Sandbox</a>
       <div class="mh">More</div>
       <a href="/plans">Plans</a>
-      <a href="/blog">Blog</a>
-      <a href="/founder-essays">Founder essays</a>
       <div class="mcta">
         <a href="https://portal.moderntax.io/login" class="gbtn ghost">Sign in</a>
         <a href="https://portal.moderntax.io/signup" class="gbtn">Get started</a>
@@ -977,7 +946,7 @@
 
 <!-- ════════════════════════════════ HERO ════════════════════════════════ -->
 <main id="main">
-<section class="hero">
+<section class="hero" id="platform">
   <div class="wrap">
     <div class="hero-grid">
       <div>
@@ -990,7 +959,7 @@
           ModernTax exists to make sure small business owners can access capital efficiently. Our mission starts and ends with the small business owner and lives at the intersection of capital, tax, and finance.
         </p>
         <div class="hero-ctas">
-          <a href="/walkthrough#get-access" class="btn btn-accent" data-cta="home_primary" data-cta-placement="hero" data-cta-destination="demo">Book a demo <span class="arrow">→</span></a>
+          <a href="https://meetings.hubspot.com/matt-moderntax/moderntax-intro?uuid=bdd6f380-7fdb-4ab1-8471-3b132cbe70d2" class="btn btn-accent" data-cta="home_primary" data-cta-placement="hero" data-cta-destination="demo">Book a demo <span class="arrow">→</span></a>
           <a href="/how-it-works" class="btn btn-ghost">How it works</a>
         </div>
       </div>
@@ -1220,7 +1189,7 @@ Illustrative flow with sample data. Rejections are not billed.
       </div>
       <div>
         <div style="display:flex; gap: 12px; margin-top: 8px; flex-wrap: wrap;">
-          <a href="/walkthrough#get-access" class="btn btn-accent">Book a demo <span class="arrow">→</span></a>
+          <a href="https://meetings.hubspot.com/matt-moderntax/moderntax-intro?uuid=bdd6f380-7fdb-4ab1-8471-3b132cbe70d2" class="btn btn-accent">Book a demo <span class="arrow">→</span></a>
           <a href="/how-it-works" class="btn btn-ghost">How it works</a>
         </div>
       </div>
@@ -1279,8 +1248,6 @@ Illustrative flow with sample data. Rejections are not billed.
         <ul>
           <li><a href="/how-it-works">How it works</a></li>
           <li><a href="/plans">Plans</a></li>
-          <li><a href="/blog">Blog</a></li>
-          <li><a href="/founder-essays">Founder essays</a></li>
           <li><a href="/walkthrough#get-access">Talk to us</a></li>
           <li><a href="https://portal.moderntax.io/login">Sign in</a></li>
           <li><a href="https://portal.moderntax.io/security">Security</a></li>
@@ -1299,90 +1266,8 @@ Illustrative flow with sample data. Rejections are not billed.
 </footer>
 <!-- GFOOT:END -->
 
-<!-- ════════════════════════════════ TWEAKS PANEL ════════════════════════════════ -->
-<aside class="tw" id="tw">
-  <h6>Tweaks</h6>
-  <div class="row">
-    <span>Theme</span>
-    <button id="tw-theme" class="toggle-btn">Light</button>
-  </div>
-  <div class="row" style="display:block;">
-    <div style="margin-bottom: 8px;">Accent</div>
-    <div class="swatches" id="tw-swatches">
-      <button class="swatch sel" data-h="155" style="background: oklch(48% 0.13 155);"></button>
-      <button class="swatch" data-h="240" style="background: oklch(48% 0.13 240);"></button>
-      <button class="swatch" data-h="20"  style="background: oklch(48% 0.13 20);"></button>
-      <button class="swatch" data-h="80"  style="background: oklch(58% 0.13 80);"></button>
-      <button class="swatch" data-h="320" style="background: oklch(48% 0.13 320);"></button>
-    </div>
-  </div>
-</aside>
 
 <script>
-/* ═══════════════ Tweaks integration ═══════════════ */
-const TWEAKS_DEFAULTS = /*EDITMODE-BEGIN*/{
-  "accentHue": 240,
-  "theme": "light"
-}/*EDITMODE-END*/;
-
-const tw = document.getElementById('tw');
-const themeBtn = document.getElementById('tw-theme');
-const swatches = document.getElementById('tw-swatches');
-
-function applyTweaks(t) {
-  // accent
-  const h = t.accentHue;
-  const accent = h === 80
-    ? `oklch(58% 0.13 ${h})`
-    : `oklch(48% 0.13 ${h})`;
-  document.documentElement.style.setProperty('--accent', accent);
-  document.documentElement.style.setProperty('--accent-ink', `oklch(28% 0.10 ${h})`);
-  document.documentElement.style.setProperty('--accent-soft', `oklch(94% 0.04 ${h})`);
-  if (t.theme === 'dark') {
-    document.documentElement.style.setProperty('--accent-soft', `oklch(28% 0.05 ${h})`);
-    document.documentElement.style.setProperty('--accent-ink',  `oklch(82% 0.10 ${h})`);
-  }
-  // theme
-  document.documentElement.dataset.theme = t.theme;
-  themeBtn.textContent = t.theme === 'dark' ? 'Dark' : 'Light';
-  themeBtn.classList.toggle('on', t.theme === 'dark');
-  // sel state
-  swatches.querySelectorAll('.swatch').forEach(s => {
-    s.classList.toggle('sel', Number(s.dataset.h) === h);
-  });
-}
-
-let tweaksState = { ...TWEAKS_DEFAULTS };
-applyTweaks(tweaksState);
-
-themeBtn.addEventListener('click', () => {
-  tweaksState.theme = tweaksState.theme === 'dark' ? 'light' : 'dark';
-  applyTweaks(tweaksState);
-  persist(tweaksState);
-});
-swatches.addEventListener('click', (e) => {
-  const b = e.target.closest('.swatch');
-  if (!b) return;
-  tweaksState.accentHue = Number(b.dataset.h);
-  applyTweaks(tweaksState);
-  persist(tweaksState);
-});
-
-function persist(t) {
-  try {
-    window.parent.postMessage({ type: '__edit_mode_set_keys', edits: t }, '*');
-  } catch (e) {}
-}
-
-// edit-mode protocol
-window.addEventListener('message', (e) => {
-  const d = e.data;
-  if (!d || typeof d !== 'object') return;
-  if (d.type === '__activate_edit_mode')   tw.classList.add('show');
-  if (d.type === '__deactivate_edit_mode') tw.classList.remove('show');
-});
-window.parent.postMessage({ type: '__edit_mode_available' }, '*');
-
 /* ═══════════════ Reveal on scroll ═══════════════ */
 const io = new IntersectionObserver((entries) => {
   entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
