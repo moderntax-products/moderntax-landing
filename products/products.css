@@ -62,3 +62,11 @@
 .gloss dt{font-family:var(--mono);font-size:13px;letter-spacing:.08em;color:var(--accent-ink)}
 .gloss dd{margin:6px 0 0;color:var(--ink-2);line-height:1.55}
 .stage-h a,.section-head .lede a{color:var(--accent-ink);text-decoration:underline;text-underline-offset:3px}
+
+/* Customer logo band (product pages): static cards matching the home ticker */
+.customer-band{border-top:1px solid var(--rule-soft);border-bottom:1px solid var(--rule-soft);background:var(--surface);padding:18px 0 24px}
+.customer-band-label{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);text-align:center;margin:0 0 16px}
+.customer-band-logos{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:16px 32px}
+.customer-band-logos li{display:flex;align-items:center;justify-content:center;height:72px;padding:8px 22px;background:#fff;border:1px solid var(--rule-soft);border-radius:12px;max-width:100%}
+.customer-band-logos img{display:block;height:36px;width:auto;max-width:220px;object-fit:contain}
+@media (max-width:640px){.customer-band-logos li{height:56px;padding:6px 16px}.customer-band-logos img{height:28px;max-width:160px}}
