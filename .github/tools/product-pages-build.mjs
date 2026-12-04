@@ -10,6 +10,7 @@ if (!ROOT) throw new Error('site root required');
 
 const SANDBOX = 'https://portal.moderntax.io/sandbox';
 const TALK = '/walkthrough#get-access';
+const DEMO = 'https://meetings.hubspot.com/matt-moderntax/moderntax-intro?uuid=bdd6f380-7fdb-4ab1-8471-3b132cbe70d2';
 const ORDER = 'https://portal.moderntax.io/new';
 const SOP_URL = 'https://www.sba.gov/document/sop-50-10-lender-development-company-loan-programs';
 const PLAN_NOTE = 'Your quote or signed agreement defines covered services, billing and cancellation terms. Review those terms before submitting an order.';
@@ -414,7 +415,6 @@ function nav() {
           </div>
         </div>
         <a href="/plans">Plans</a>
-        <a href="/blog">Blog</a>
       </nav>
       <div class="gnav-cta">
         <a href="https://portal.moderntax.io/login" class="gsignin">Sign in</a>
@@ -437,8 +437,6 @@ function nav() {
       <a href="${SANDBOX}">Sandbox</a>
       <div class="mh">More</div>
       <a href="/plans">Plans</a>
-      <a href="/blog">Blog</a>
-      <a href="/founder-essays">Founder essays</a>
       <div class="mcta">
         <a href="https://portal.moderntax.io/login" class="gbtn ghost">Sign in</a>
         <a href="https://portal.moderntax.io/signup" class="gbtn">Get started</a>
@@ -491,8 +489,6 @@ function footer() {
         <ul>
           <li><a href="/how-it-works">How it works</a></li>
           <li><a href="/plans">Plans</a></li>
-          <li><a href="/blog">Blog</a></li>
-          <li><a href="/founder-essays">Founder essays</a></li>
           <li><a href="${TALK}">Talk to us</a></li>
           <li><a href="https://portal.moderntax.io/login">Sign in</a></li>
           <li><a href="https://portal.moderntax.io/security">Security</a></li>
@@ -524,6 +520,7 @@ function head({ title, desc, url }) {
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${title}</title>
 <meta name="description" content="${desc}">
@@ -533,7 +530,8 @@ function head({ title, desc, url }) {
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${desc}">
 <meta property="og:url" content="${url}">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://moderntax.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${title}">
 <meta name="twitter:description" content="${desc}">
 ${HEAD_ASSETS}
@@ -553,8 +551,8 @@ const esc = (s) => s.replace(/&(?!(?:[a-z]+|#\d+);)/g, '&amp;').replace(/"/g, '&
 function sectionHead(num, eyebrow, h2, lede = '') {
   return `<div class="section-head">
       <div>
-        <div class="section-num">${num}</div>
-        <span class="eyebrow">${eyebrow}</span>
+        <div class="section-num">${num}</div>${eyebrow ? `
+        <span class="eyebrow">${eyebrow}</span>` : ''}
       </div>
       <div>
         <h2 class="display-3">${h2}</h2>${lede ? `\n        <p class="lede">${lede}</p>` : ''}
@@ -640,7 +638,7 @@ ${authoredOf(p.slug) ? `
 ${code()}
 <section class="section">
   <div class="wrap">
-    ${sectionHead(num(), 'Engagement', 'Scoped to your <span class="italic-em">program.</span>', `${MSA_NOTE} <a href="${TALK}" style="color:var(--accent-ink);text-decoration:underline;text-underline-offset:3px;">Book a demo</a>.`)}
+    ${sectionHead(num(), 'Engagement', 'Scoped to your <span class="italic-em">program.</span>', `${MSA_NOTE} <a href="${DEMO}" style="color:var(--accent-ink);text-decoration:underline;text-underline-offset:3px;">Book a demo</a>.`)}
   </div>
 </section>
 
@@ -689,12 +687,12 @@ const CATALOG = [
   ['qoe-screening', 'QoE Screening', 'Lives in our transcript ordering workflows. It helps processors identify when a QoE report is required, then lets the business owner get a quote and use our QoE agent to streamline a process that typically takes CPAs 2&ndash;3 weeks.'],
   ['compliance-verification', 'Compliance Verification', 'Our standard ordering workflow, built for processing, underwriting, and closing teams at commercial lenders.'],
   ['employment-income-verification', 'Employment &amp; Income Verification', 'Consent-based employment and income verification for HR companies, K12 education platforms, and mortgage lenders that want wage-and-income data.'],
-  ['payroll-liability-941', 'Payroll Liability (941) Report', 'We blend IRS-verified data with our own reports and summaries to find payroll insights that show business liabilities. We&rsquo;ve also helped business owners recover millions of dollars in tax credits compliantly.'],
+  ['payroll-liability-941', 'Payroll Liability (941) Report', 'We blend IRS-verified data with our own reports and summaries to find payroll insights that show business liabilities. We&rsquo;ve also helped business owners compliantly recover tax credits they were owed.'],
   ['qoe-agent', 'QoE Agent', 'Waitlist.'],
   ['qoe-services', 'QoE Full-Service', 'We partner to help business owners making acquisitions using SBA loans get record-fast QoE services.'],
-  ['continuous-monitoring', 'Continuous Monitoring', 'Helps lenders track down pesky no-record-found requests, and helps the business owner reach the final step before funding.'],
-  ['check-reissue-recovery', 'Check Reissue Recovery', 'Helps businesses track down late or returned checks from the IRS. We have helped businesses collect millions in misrouted or returned checks from the government.'],
-  ['partner-api-mcp', 'Partner API &amp; MCP', 'Many of our partners are moving into agent land, and we are the first product to be fully accessible via an API or via our very own MCP tool.'],
+  ['continuous-monitoring', 'Continuous Monitoring', 'Helps lenders resolve no-record-found requests, and helps the business owner reach the final step before funding.'],
+  ['check-reissue-recovery', 'Check Reissue Recovery', 'Helps businesses track down late or returned checks from the IRS. We help businesses recover government checks that were misrouted or returned.'],
+  ['partner-api-mcp', 'Partner API &amp; MCP', 'Many of our partners are building AI agents. You can order from ModernTax through our API or our own MCP server.'],
 ];
 
 function overviewPage() {
@@ -703,7 +701,7 @@ function overviewPage() {
   const desc = 'ModernTax starts with tax transcripts and goes further: QoE screening, compliance verification, employment and income, payroll liability (941), monitoring, check reissue recovery, and an API and MCP tool.';
   const intro = CATALOG_INTRO.map(([h, t], i) => `<section class="section hiw${i % 2 ? ' alt' : ''}">
   <div class="wrap">
-    ${sectionHead(String(i + 2).padStart(2, '0'), 'Product catalog', h, t)}
+    ${sectionHead(String(i + 2).padStart(2, '0'), '', h, t)}
   </div>
 </section>`).join('\n\n');
   const items = CATALOG.map(([slug, name, text]) => `<a class="cat-item" href="/products/${slug}"><span class="cat-name">${name} <span class="arrow">&rarr;</span></span><span class="cat-text">${text}</span></a>`).join('\n      ');
@@ -724,7 +722,7 @@ function overviewPage() {
     <span class="pill"><span class="dot"></span>Products</span>
     <h1 class="display-2">Product catalog</h1>
     <div class="hero-ctas">
-        <a href="${TALK}" class="btn btn-lg btn-accent">Book a demo <span class="arrow">&rarr;</span></a>
+        <a href="${DEMO}" class="btn btn-lg btn-accent">Book a demo <span class="arrow">&rarr;</span></a>
     </div>
   </div>
 </section>
@@ -755,7 +753,7 @@ ${footer()}
 const HOW_IT_WORKS = [
   ['Where we start', 'Lenders typically collect eleven or more packets of documents and information from borrowers. ModernTax exists to solve as much of this as we can, and we have started with tax returns, as they often serve as the largest file and most critical data point for government-guaranteed lenders.'],
   ['The order', 'Our customers get one document signed, the authorization the IRS requires before it releases information, and pass it to us. That is our core requirement. From there, we handle the end-to-end process of getting the documents from the IRS on the business and all entities owned by the principal owners. Our job does not stop there, as many businesses have missing documents that are required. We build tools to continually track down the records and monitor the accounts all the way through completion. We take away all the complexity of IVR systems, SOR dashboards, credentialing, and up to sixty-minute call waits to get this information in hours for our customers.'],
-  ['Software and people', 'We&rsquo;ve built the first software stack for tax for commercial lenders. This includes compliance requirements for all records we store, how we communicate on behalf of our clients, and the system that interfaces with IRS sites and tools. In addition to the technology, the human component is critical; we leverage human experts and intelligence to deal with the real-time issues we face in dealing with federally regulated agencies, banks, and non-profits. There are boundaries around session time-outs, credentialing, and wait times that we manage. Our infrastructure is built to handle thousands of daily transactions. Lastly, we are excited to leverage agents that specialize in six areas of business, and these agents handle workflows across customer support, accessing transcripts, managing and handling IVRs, and routing things across fax, voice, and more.'],
+  ['Software and people', 'We&rsquo;ve built a tax software stack specifically for commercial lenders. This includes compliance requirements for all records we store, how we communicate on behalf of our clients, and the system that interfaces with IRS sites and tools. In addition to the technology, the human component is critical; we leverage human experts and intelligence to deal with the real-time issues we face in dealing with federally regulated agencies, banks, and non-profits. There are boundaries around session time-outs, credentialing, and wait times that we manage. Our infrastructure is built to handle thousands of daily transactions. Lastly, we are excited to leverage agents that specialize in six areas of business, and these agents handle workflows across customer support, accessing transcripts, managing and handling IVRs, and routing things across fax, voice, and more.'],
   ['When records are missing', 'The automation around our solution is always critical; the difference between a business owner being compliant and not compliant can be a gray area. Every business is different; every accountant or CPA files taxes (the hope is that they do) with varying degrees of style, and the tax code changes all the time. The other complexity we help solve is that businesses move, change addresses, and change names all the time. Small businesses span a wide variety of industries, including franchises, services, law, food and beverage, and beyond. One of the core problems we solve is when the IRS has no record of a business entity. We manage this end-to-end for the lender and work with them as long as needed. We even go a step further and work with CPAs and business owners on resolving issues to make sure they are compliant.'],
 ];
 
@@ -765,7 +763,7 @@ function agentsPage() {
   const desc = 'How a ModernTax order works: one signed IRS authorization, then we get the records from the IRS on the business and its owners, track down what is missing and monitor through completion.';
   const sections = HOW_IT_WORKS.map(([h, t], i) => `<section class="section hiw${i % 2 ? ' alt' : ''}">
   <div class="wrap">
-    ${sectionHead(String(i + 1).padStart(2, '0'), 'How it works', h, t)}
+    ${sectionHead(String(i + 1).padStart(2, '0'), '', h, t)}
   </div>
 </section>`).join('\n\n');
   return `${head({ title, desc: esc(desc), url })}${nav()}
@@ -778,7 +776,7 @@ function agentsPage() {
     <span class="pill"><span class="dot"></span>How it works</span>
     <h1 class="display-2">How it works</h1>
     <div class="hero-ctas">
-        <a href="${TALK}" class="btn btn-lg btn-accent">Book a demo <span class="arrow">&rarr;</span></a>
+        <a href="${DEMO}" class="btn btn-lg btn-accent">Book a demo <span class="arrow">&rarr;</span></a>
     </div>
   </div>
 </section>
@@ -848,6 +846,7 @@ for (const f of fs.readdirSync(path.join(ROOT, 'use-cases')).filter((x) => x.end
 const headHeader = /<header class="head">[\s\S]*?<\/header>/;
 inject('plans.html', { headerRe: headHeader, footerRe: /<footer>[\s\S]*?<\/footer>/ });
 inject('walkthrough.html', { headerRe: headHeader, footerRe: /<footer>[\s\S]*?<\/footer>/ });
+inject('404.html', { headerRe: headHeader, footerRe: /<footer>[\s\S]*?<\/footer>/ });
 inject('walkthrough-thanks.html', { headerRe: headHeader, footerRe: /<footer>[\s\S]*?<\/footer>/ });
 inject('developers.html', { headerRe: headHeader, footerRe: /<footer>[\s\S]*?<\/footer>/ });
 inject('index.html', { headerRe: /<header class="nav">[\s\S]*?<\/header>/, footerRe: /<footer style="margin-top: clamp\(64px,8vw,120px\);">[\s\S]*?<\/footer>/ });
