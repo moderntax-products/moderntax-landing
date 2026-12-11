@@ -8,6 +8,9 @@ https://sandbox.moderntax.io/* /sandbox-interface.html 200!
 /openapi.json   https://portal.moderntax.io/openapi.json  302
 /docs/openapi.json https://portal.moderntax.io/openapi.json 302
 
+# Checkout terms links (portal Tier B/C) point here; the MSA terms live on /terms.
+/msa       /terms                                301!
+
 # Compliance Platform rebrand: friendly short links for the new nav.
 /pricing   /plans                                301
 /platform  /#platform                            301
