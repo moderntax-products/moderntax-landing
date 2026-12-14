@@ -331,11 +331,11 @@ Content-Type: application/json    <span class="cm"># or multipart/form-data wher
       <h2>Sandbox</h2>
       <p class="seclead">Two sandboxes, both free and on synthetic data. Endpoints and response shapes are production-identical; nothing reaches the IRS and nothing is billed.</p>
 
-      <h3>A. Read-only key — instant</h3>
-      <p>Self-serve at <a href="https://portal.moderntax.io/sandbox" class="tl">portal.moderntax.io/sandbox</a>: enter a work email and company name and you get a <code>{company}-sandbox</code> API key with pre-built synthetic results to poll. Capped at 250 requests. No sales call required.</p>
+      <h3>A. Production sandbox key — instant</h3>
+      <p>Self-serve at <a href="https://portal.moderntax.io/sandbox" class="tl">portal.moderntax.io/sandbox</a>: enter a work email and company name and you get a <code>{company}-sandbox</code> API key with a completed synthetic order. The signup response returns that order&rsquo;s <code>request_token</code> and a ready-to-run <a href="#poll" class="tl">poll</a> command, plus the entity ids for <a href="#structured" class="tl">structured JSON</a>. Orders you place on this key accept only the <a href="#test-tins" class="tl">test TINs</a> and are answered by the simulated IRS: nothing reaches the IRS or a person, and nothing is billed. 250 orders per month (see <a href="#limits" class="tl">Rate limits</a>). No sales call required.</p>
 
       <h3>B. Full order flow — staging</h3>
-      <p>At <code>https://staging.portal.moderntax.io</code> you can run the whole integration: generate a dummy signed 8821, place orders, watch them move through the statuses and read results. Every 8821 is checked against the <a href="#signed-8821-rules" class="tl">signed-8821 rules</a>, and a simulated IRS returns the outcome picked by your test TIN. Ask <a href="mailto:matt@moderntax.io" class="tl">matt@moderntax.io</a> for a staging key.</p>
+      <p>At <code>https://staging.portal.moderntax.io</code> you can run the whole integration: generate a dummy signed 8821, place orders, watch them move through the statuses and read results. Every 8821 is checked against the <a href="#signed-8821-rules" class="tl">signed-8821 rules</a>, and a simulated IRS returns the outcome picked by your test TIN. Get a staging key instantly at <a href="https://staging.portal.moderntax.io/sandbox" class="tl">staging.portal.moderntax.io/sandbox</a>; staging keys work only against <code>https://staging.portal.moderntax.io</code>, and production keys only against production. Staging also has <code>POST /api/sandbox/advance</code> <code>{ "request_token": "…" }</code> to finish an order without waiting.</p>
 
       <div class="ep"><span class="verb get">GET</span><span class="path">/api/sandbox/sample-8821</span></div>
       <p>A dummy signed 8821: the ModernTax template filled for the taxpayer you name, with a DocuSign-style Certificate of Completion. The JSON response's <code>signed_8821</code> drops straight into <code>entities[].signed_8821</code>; add <code>&amp;format=pdf</code> for the file. <code>style</code> picks which rule it passes or breaks.</p>
@@ -365,7 +365,7 @@ Content-Type: application/json    <span class="cm"># or multipart/form-data wher
         </table>
       </div>
 
-      <p><b>Test TINs.</b> The last four digits of <code>tid</code> pick what the simulated IRS returns. Use <code>00-</code> / <code>000-</code> prefixes so nothing is a real taxpayer.</p>
+      <p id="test-tins"><b>Test TINs.</b> The last four digits of <code>tid</code> pick what the simulated IRS returns. Use <code>00-</code> / <code>000-</code> prefixes so nothing is a real taxpayer.</p>
       <div class="tw-tbl">
         <table>
           <thead><tr><th style="width:120px;">Last 4</th><th>Outcome</th></tr></thead>
@@ -418,32 +418,32 @@ Content-Type: application/json    <span class="cm"># or multipart/form-data wher
       <div class="cb">
         <div class="cb-top"><span class="lbl">request.json</span><button class="cp">Copy</button></div>
         <pre><code>{
-  <span class="ck">"request_token"</span>: <span class="cs">"your-loan-12345"</span>,   <span class="cm">// unique per account; idempotency key</span>
-  <span class="ck">"loan_number"</span>:   <span class="cs">"your-loan-12345"</span>,   <span class="cm">// optional; used in invoice itemization</span>
+  <span class="ck">"request_token"</span>: <span class="cs">"your-loan-12345"</span>,
+  <span class="ck">"loan_number"</span>:   <span class="cs">"your-loan-12345"</span>,
   <span class="ck">"entities"</span>: [
     {
       <span class="ck">"entity_name"</span>: <span class="cs">"ACME Holdings LLC"</span>,
       <span class="ck">"tid"</span>:         <span class="cs">"12-3456789"</span>,
-      <span class="ck">"tid_kind"</span>:    <span class="cs">"EIN"</span>,              <span class="cm">// "EIN" or "SSN"</span>
-      <span class="ck">"form_type"</span>:   <span class="cs">"1120S"</span>,            <span class="cm">// optional; inferred from tid_kind if omitted</span>
+      <span class="ck">"tid_kind"</span>:    <span class="cs">"EIN"</span>,
+      <span class="ck">"form_type"</span>:   <span class="cs">"1120S"</span>,
       <span class="ck">"years"</span>:       [<span class="cs">"2022"</span>,<span class="cs">"2023"</span>,<span class="cs">"2024"</span>],
       <span class="ck">"address"</span>: <span class="cs">"123 Main St"</span>, <span class="ck">"city"</span>: <span class="cs">"Austin"</span>, <span class="ck">"state"</span>: <span class="cs">"TX"</span>, <span class="ck">"zip_code"</span>: <span class="cs">"78701"</span>,
-      <span class="ck">"loan_officer_name"</span>:  <span class="cs">"Jane Rep"</span>,  <span class="cm">// optional</span>
+      <span class="ck">"loan_officer_name"</span>:  <span class="cs">"Jane Rep"</span>,
       <span class="ck">"loan_officer_email"</span>: <span class="cs">"jane@lender.com"</span>,
-      <span class="ck">"fiscal_year_end_month"</span>: <span class="cn">12</span>,       <span class="cm">// REQUIRED for 1120 / 1120S / 1065; 12 = calendar year</span>
-      <span class="ck">"loan_amount"</span>:  <span class="cn">3250000</span>,             <span class="cm">// optional; proposed loan in dollars (QoE screening)</span>
-      <span class="ck">"loan_purpose"</span>: <span class="cs">"acquisition"</span>,       <span class="cm">// optional; see the field table</span>
-      <span class="ck">"signed_8821"</span>: {                   <span class="cm">// optional: attach a pre-signed 8821 inline</span>
+      <span class="ck">"fiscal_year_end_month"</span>: <span class="cn">12</span>,
+      <span class="ck">"loan_amount"</span>:  <span class="cn">3250000</span>,
+      <span class="ck">"loan_purpose"</span>: <span class="cs">"acquisition"</span>,
+      <span class="ck">"signed_8821"</span>: {
         <span class="ck">"pdf_base64"</span>: <span class="cs">"&lt;base64 PDF, max 10 MB decoded&gt;"</span>,
-        <span class="ck">"identity_verification"</span>: {         <span class="cm">// optional: how you verified the signer</span>
-          <span class="ck">"provider"</span>: <span class="cs">"plaid"</span>,                <span class="cm">// lowercase: plaid, persona, …</span>
-          <span class="ck">"verification_id"</span>: <span class="cs">"idv_52xR9LKo77r1Np"</span>, <span class="cm">// the provider's id for the check</span>
-          <span class="ck">"status"</span>: <span class="cs">"success"</span>,                <span class="cm">// optional</span>
-          <span class="ck">"verified_at"</span>: <span class="cs">"2026-08-12T18:01:00Z"</span>  <span class="cm">// optional, ISO 8601</span>
-        },                                 <span class="cm">// all evidence fields optional</span>
+        <span class="ck">"identity_verification"</span>: {
+          <span class="ck">"provider"</span>: <span class="cs">"plaid"</span>,
+          <span class="ck">"verification_id"</span>: <span class="cs">"idv_52xR9LKo77r1Np"</span>,
+          <span class="ck">"status"</span>: <span class="cs">"success"</span>,
+          <span class="ck">"verified_at"</span>: <span class="cs">"2026-08-12T18:01:00Z"</span>
+        },
         <span class="ck">"signer_name"</span>: <span class="cs">"Jane Founder"</span>,
         <span class="ck">"signer_email"</span>: <span class="cs">"jane@acme.com"</span>,
-        <span class="ck">"signed_at"</span>: <span class="cs">"2026-08-12T18:04:00Z"</span>,         <span class="cm">// ISO 8601</span>
+        <span class="ck">"signed_at"</span>: <span class="cs">"2026-08-12T18:04:00Z"</span>,
         <span class="ck">"signer_ip"</span>: <span class="cs">"203.0.113.9"</span>,
         <span class="ck">"signature_vendor"</span>: <span class="cs">"plaid_idv+pandadoc"</span>
       }
@@ -451,6 +451,7 @@ Content-Type: application/json    <span class="cm"># or multipart/form-data wher
   ]
 }</code></pre>
       </div>
+      <p>Replace the example values before sending: <code>pdf_base64</code> must be a real base64 PDF, or leave out <code>signed_8821</code> and attach the 8821 later. On a <a href="#sandbox" class="tl">sandbox key</a> the <code>tid</code> must be a <a href="#test-tins" class="tl">test TIN</a> such as <code>00-1230001</code>; any other TIN returns <code>400</code>. For a ready-made inline 8821, use <a href="#sandbox" class="tl"><code>/api/sandbox/sample-8821</code></a>.</p>
 
       <div class="tw-tbl">
         <table>
@@ -470,9 +471,9 @@ Content-Type: application/json    <span class="cm"># or multipart/form-data wher
         </table>
       </div>
 
-      <h3>Response <code>201</code></h3>
+      <h3>Response <code>200</code></h3>
       <div class="cb">
-        <div class="cb-top"><span class="lbl">201 Created</span><button class="cp">Copy</button></div>
+        <div class="cb-top"><span class="lbl">200 OK</span><button class="cp">Copy</button></div>
         <pre><code>{
   <span class="ck">"success"</span>: <span class="cn">true</span>,
   <span class="ck">"request_id"</span>: <span class="cs">"uuid"</span>,
@@ -703,11 +704,14 @@ signature_vendor:            plaid_idv+pandadoc</code></pre>
       <p>Companion endpoint: compares declared values against IRS-of-record values.</p>
       <div class="cb">
         <div class="cb-top"><span class="lbl">200 OK</span><button class="cp">Copy</button></div>
-        <pre><code>{ <span class="ck">"entity"</span>: {…}, <span class="ck">"filings"</span>: [{ <span class="ck">"year"</span>:<span class="cs">"2023"</span>,<span class="ck">"form"</span>:<span class="cs">"1120S"</span>,<span class="ck">"filed"</span>:<span class="cn">true</span>,… }],
-  <span class="ck">"compliance"</span>: {…}, <span class="ck">"income_baseline"</span>: {…},
-  <span class="ck">"tax_compliance"</span>: {…} }          <span class="cm">// top level — see Tax compliance object</span></code></pre>
+        <pre><code>{ <span class="ck">"entity"</span>: {…},
+  <span class="ck">"filings"</span>: [{ <span class="ck">"form"</span>:<span class="cs">"1120S"</span>, <span class="ck">"period"</span>:<span class="cs">"2023"</span>, <span class="ck">"tax_period_ending"</span>:<span class="cs">"12-31-2023"</span>, <span class="ck">"filed_on"</span>:<span class="cs">"03-15-2024"</span>,
+                <span class="ck">"financials"</span>: { <span class="ck">"gross_receipts"</span>:<span class="cn">1240000</span>, <span class="ck">"total_income"</span>:<span class="cn">1262400</span>, <span class="ck">"account_balance"</span>:<span class="cn">0</span>, … },
+                <span class="ck">"transaction_codes"</span>: […], <span class="ck">"severity"</span>:<span class="cs">"CLEAN"</span>, <span class="ck">"flags"</span>: [], <span class="ck">"is_blank_or_unfiled"</span>:<span class="cn">false</span> }],
+  <span class="ck">"compliance"</span>: {…}, <span class="ck">"tax_compliance"</span>: {…}, <span class="ck">"income_baseline"</span>: {…}, <span class="ck">"income_snapshot"</span>: {…},
+  <span class="ck">"transcripts_parsed_count"</span>: <span class="cn">3</span>, <span class="ck">"sources"</span>: […], <span class="ck">"generated_at"</span>: <span class="cs">"2026-09-15T18:22:01.000Z"</span> }</code></pre>
       </div>
-      <p><code>tax_compliance</code> is a top-level key on this response; its shape is documented under <a href="#tax-compliance" class="tl">Tax compliance object</a>.</p>
+      <p>Each filing is one form and tax period: <code>period</code> is the tax year, and <code>is_blank_or_unfiled</code> is <code>true</code> when the IRS shows no return for it. <code>tax_compliance</code> is a top-level key on this response; its shape is documented under <a href="#tax-compliance" class="tl">Tax compliance object</a>. The MCP tool <code>get_transcript_data</code> returns the same keys, with <code>tin_last4</code> in place of the full TIN.</p>
     </section>
 
     <!-- TAX COMPLIANCE -->
@@ -880,15 +884,19 @@ X-ModernTax-Signature: &lt;hex HMAC-SHA256 of the raw body, keyed with your webh
 
     <!-- LIMITS -->
     <section class="sec" id="limits">
-      <h2>Rate limits</h2>
-      <p>A cumulative request quota is enforced per account when configured. Exceeding it returns <code>429</code> with <code>{ "error": "...", "usage": { "used", "limit" } }</code>. Quotas are set with your plan — contact sales to raise one.</p>
+      <h2 id="rate-limits">Rate limits</h2>
+      <p>Two separate limits apply to each API key.</p>
+      <ul>
+        <li><b>Request rate:</b> a token bucket per key, shared by REST and MCP. Reads (<code>GET</code>) allow bursts of 200 and refill at 50 per second; writes (<code>POST</code>, <code>PUT</code>, <code>DELETE</code>, and every MCP call) allow bursts of 60 and refill at 10 per second. Every response carries <code>X-RateLimit-Limit</code> (the burst size) and <code>X-RateLimit-Remaining</code>; going over returns <code>429</code> with <code>Retry-After</code> in seconds.</li>
+        <li><b>Monthly order quota:</b> when your plan sets one, it caps how many orders <code>POST /api/intake/transcript</code> creates per calendar month (UTC). Sandbox keys get 250. Polling, structured JSON and MCP reads don&rsquo;t count. Going over returns <code>429</code> with <code>{ "error": "Monthly API request limit reached", "usage": { "used", "limit", "period", "resets_at" } }</code>; on that response <code>X-RateLimit-Limit</code> is the monthly quota. Contact sales to raise it.</li>
+      </ul>
     </section>
 
     <!-- STATUS -->
     <section class="sec" id="status">
       <h2>System status</h2>
       <div class="ep"><span class="verb get">GET</span><span class="path">/api/public/status</span><span class="live">No auth</span></div>
-      <p>Returns <code>{ "status": "ok" }</code> when healthy — safe to poll for monitoring.</p>
+      <p>Returns <code>200</code> with live IRS call metrics: <code>{ "updated_at", "current_wait_minutes", "lifetime_avg_hold_minutes", "lifetime_calls_completed", "last_call" }</code>. A <code>200</code> means the API is up; it is cached for 15 seconds and safe to poll for monitoring.</p>
     </section>
 
     <!-- PORTAL -->
@@ -919,7 +927,7 @@ X-ModernTax-Signature: &lt;hex HMAC-SHA256 of the raw body, keyed with your webh
         <li><b>Transport:</b> Streamable HTTP, stateless. <code>POST</code> one JSON-RPC message (or a batch of up to 20) and get one JSON reply. No session and no SSE stream (<code>GET</code> returns 405). Protocol versions <code>2025-06-18</code>, <code>2025-03-26</code>, <code>2024-11-05</code>.</li>
         <li><b>Auth:</b> your API key, as <code>Authorization: Bearer &lt;key&gt;</code> or <code>x-api-key</code>. Each key sees only its own organisation&apos;s orders.</li>
         <li><b>Tools:</b> <code>verify_entity</code> (what is on file for a TIN), <code>order_transcripts</code> (a billable order, with the same rules as <a href="#submit" class="tl">Submit a request</a>), <code>get_order_status</code>, <code>get_transcript_data</code> (the <a href="#structured" class="tl">structured JSON</a>) and <code>cross_reference</code> (borrower figures vs. the IRS-filed return). Replies return <code>tin_last4</code>, never a full TIN.</li>
-        <li><b>Sandbox keys:</b> a read-only key from <a href="https://portal.moderntax.io/sandbox" class="tl">portal.moderntax.io/sandbox</a> connects in production with the read-only tools (no <code>order_transcripts</code>). A staging key at <code>https://staging.portal.moderntax.io/api/mcp</code> runs the full flow, including ordering against the simulated IRS and the <a href="#sandbox" class="tl">test TINs</a>.</li>
+        <li><b>Sandbox keys:</b> a key from <a href="https://portal.moderntax.io/sandbox" class="tl">portal.moderntax.io/sandbox</a> sees every tool, <code>order_transcripts</code> and <code>get_8821</code> included. Its orders take only the <a href="#test-tins" class="tl">test TINs</a> and are answered by the simulated IRS, never billed. A key from <a href="https://staging.portal.moderntax.io/sandbox" class="tl">staging.portal.moderntax.io/sandbox</a> does the same at <code>https://staging.portal.moderntax.io/api/mcp</code>.</li>
         <li><b>Live keys:</b> MCP access is enabled per account. Ask <a href="mailto:matt@moderntax.io" class="tl">matt@moderntax.io</a>.</li>
       </ul>
       <div class="cb">
@@ -930,6 +938,34 @@ X-ModernTax-Signature: &lt;hex HMAC-SHA256 of the raw body, keyed with your webh
   -H <span class="cs">"Accept: application/json, text/event-stream"</span> \
   -d <span class="cs">'{"jsonrpc":"2.0","id":1,"method":"tools/list"}'</span></code></pre>
       </div>
+      <h3>Connect an MCP client</h3>
+      <p>Clients that speak Streamable HTTP take the URL and header directly. For Cursor, put this in <code>.cursor/mcp.json</code>:</p>
+      <div class="cb">
+        <div class="cb-top"><span class="lbl">mcp.json</span><button class="cp">Copy</button></div>
+        <pre><code>{
+  <span class="ck">"mcpServers"</span>: {
+    <span class="ck">"moderntax"</span>: {
+      <span class="ck">"url"</span>: <span class="cs">"https://portal.moderntax.io/api/mcp"</span>,
+      <span class="ck">"headers"</span>: { <span class="ck">"Authorization"</span>: <span class="cs">"Bearer mt_live_txn_yourco_sandbox_xxxxxxxxxxxx"</span> }
+    }
+  }
+}</code></pre>
+      </div>
+      <p>VS Code: the same in <code>.vscode/mcp.json</code>, but under <code>"servers"</code> with <code>"type": "http"</code> next to <code>"url"</code>.</p>
+      <p>Claude Code: <code>claude mcp add --transport http moderntax https://portal.moderntax.io/api/mcp --header "Authorization: Bearer $MODERNTAX_KEY"</code>. Claude Desktop, which launches local servers only, can bridge through <code>mcp-remote</code>:</p>
+      <div class="cb">
+        <div class="cb-top"><span class="lbl">claude_desktop_config.json</span><button class="cp">Copy</button></div>
+        <pre><code>{
+  <span class="ck">"mcpServers"</span>: {
+    <span class="ck">"moderntax"</span>: {
+      <span class="ck">"command"</span>: <span class="cs">"npx"</span>,
+      <span class="ck">"args"</span>: [<span class="cs">"mcp-remote"</span>, <span class="cs">"https://portal.moderntax.io/api/mcp"</span>, <span class="cs">"--header"</span>, <span class="cs">"Authorization:${AUTH_HEADER}"</span>],
+      <span class="ck">"env"</span>: { <span class="ck">"AUTH_HEADER"</span>: <span class="cs">"Bearer mt_live_txn_yourco_sandbox_xxxxxxxxxxxx"</span> }
+    }
+  }
+}</code></pre>
+      </div>
+      <p>The key sits in <code>env</code> and <code>mcp-remote</code> fills in <code>${AUTH_HEADER}</code> itself, so the key never appears in the process list, and the argument has no space for Windows to split. For a staging key, use <code>https://staging.portal.moderntax.io/api/mcp</code> instead.</p>
     </section>
 
     <section class="sec" id="openapi">
