@@ -451,6 +451,7 @@ Content-Type: application/json    <span class="cm"># or multipart/form-data wher
   ]
 }</code></pre>
       </div>
+      <p>Replace the example values before sending: <code>pdf_base64</code> must be a real base64 PDF, or leave out <code>signed_8821</code> and attach the 8821 later. On a <a href="#sandbox" class="tl">sandbox key</a> the <code>tid</code> must be a <a href="#test-tins" class="tl">test TIN</a> such as <code>00-1230001</code>; any other TIN returns <code>400</code>. For a ready-made inline 8821, use <a href="#sandbox" class="tl"><code>/api/sandbox/sample-8821</code></a>.</p>
 
       <div class="tw-tbl">
         <table>
@@ -470,9 +471,9 @@ Content-Type: application/json    <span class="cm"># or multipart/form-data wher
         </table>
       </div>
 
-      <h3>Response <code>201</code></h3>
+      <h3>Response <code>200</code></h3>
       <div class="cb">
-        <div class="cb-top"><span class="lbl">201 Created</span><button class="cp">Copy</button></div>
+        <div class="cb-top"><span class="lbl">200 OK</span><button class="cp">Copy</button></div>
         <pre><code>{
   <span class="ck">"success"</span>: <span class="cn">true</span>,
   <span class="ck">"request_id"</span>: <span class="cs">"uuid"</span>,
@@ -895,7 +896,7 @@ X-ModernTax-Signature: &lt;hex HMAC-SHA256 of the raw body, keyed with your webh
     <section class="sec" id="status">
       <h2>System status</h2>
       <div class="ep"><span class="verb get">GET</span><span class="path">/api/public/status</span><span class="live">No auth</span></div>
-      <p>Returns <code>{ "status": "ok" }</code> when healthy — safe to poll for monitoring.</p>
+      <p>Returns <code>200</code> with live IRS call metrics: <code>{ "updated_at", "current_wait_minutes", "lifetime_avg_hold_minutes", "lifetime_calls_completed", "last_call" }</code>. A <code>200</code> means the API is up; it is cached for 15 seconds and safe to poll for monitoring.</p>
     </section>
 
     <!-- PORTAL -->
