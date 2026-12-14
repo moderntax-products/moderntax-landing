@@ -312,29 +312,36 @@
         <span class="fn">portal.moderntax.io/api</span>
       </div>
       <div class="cpane on" id="c-req">
-<pre><span class="cm"># Create a transcript request</span>
+<pre><span class="cm"># Create a transcript request (valid JSON: no comments inside the body)</span>
 curl -X POST https://portal.moderntax.io/api/intake/transcript \
   -H <span class="cs">"x-api-key: mt_live_txn_yourco_xxxxxxxxxxxx"</span> \
   -H <span class="cs">"Content-Type: application/json"</span> \
   -d '{
-    <span class="ck">"request_token"</span>: <span class="cs">"SBA-7a-4482"</span>,  <span class="cm">// your id — also the idempotency key</span>
+    <span class="ck">"request_token"</span>: <span class="cs">"SBA-7a-4482"</span>,
     <span class="ck">"entities"</span>: [{
       <span class="ck">"entity_name"</span>: <span class="cs">"Atlas Roofing LLC"</span>,
       <span class="ck">"tid"</span>: <span class="cs">"88-1213417"</span>,
       <span class="ck">"tid_kind"</span>: <span class="cs">"EIN"</span>,
       <span class="ck">"form_type"</span>: <span class="cs">"1120S"</span>,
+      <span class="ck">"fiscal_year_end_month"</span>: <span class="cn">12</span>,
       <span class="ck">"years"</span>: [<span class="cs">"2022"</span>, <span class="cs">"2023"</span>, <span class="cs">"2024"</span>]
     }]
   }'
+<span class="cm"># request_token is your id and the idempotency key; fiscal_year_end_month is required for 1120, 1120S and 1065.</span>
+<span class="cm"># No signed 8821 attached yet, so nothing is worked until one is: attach it inline</span>
+<span class="cm"># (entities[].signed_8821) or afterwards with POST /api/intake/8821-pdf.</span>
 
-<span class="cm"># 201 Created</span>
+<span class="cm"># 200 OK</span>
 {
+  <span class="ck">"success"</span>: <span class="cn">true</span>,
   <span class="ck">"request_id"</span>: <span class="cs">"uuid"</span>,
   <span class="ck">"request_token"</span>: <span class="cs">"SBA-7a-4482"</span>,
-  <span class="ck">"status"</span>: <span class="cs">"irs_queue"</span>,
-  <span class="ck">"entities"</span>: [{ <span class="ck">"entity_id"</span>: <span class="cs">"uuid"</span>, <span class="ck">"status"</span>: <span class="cs">"irs_queue"</span> }],
-  <span class="ck">"usage"</span>: { <span class="ck">"used"</span>: <span class="cn">47</span>, <span class="ck">"remaining"</span>: <span class="cn">953</span> }
-}</pre>
+  <span class="ck">"status"</span>: <span class="cs">"awaiting_authorization"</span>,
+  <span class="ck">"awaiting_authorization"</span>: { <span class="ck">"count"</span>: <span class="cn">1</span>, <span class="ck">"entity_ids"</span>: [<span class="cs">"uuid"</span>], … },
+  <span class="ck">"entities"</span>: [{ <span class="ck">"entity_id"</span>: <span class="cs">"uuid"</span>, <span class="ck">"status"</span>: <span class="cs">"submitted"</span>, <span class="ck">"prefilled_8821_url"</span>: <span class="cs">"https://…"</span> }],
+  <span class="ck">"usage"</span>: { <span class="ck">"used"</span>: <span class="cn">47</span>, <span class="ck">"remaining"</span>: <span class="cn">953</span>, <span class="ck">"limit"</span>: <span class="cn">1000</span> }
+}
+<span class="cm"># With the 8821 attached, status is "irs_queue".</span></pre>
       </div>
       <div class="cpane" id="c-hook">
 <pre><span class="cm"># POST to your endpoint when the pull completes</span>
