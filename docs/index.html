@@ -958,12 +958,13 @@ X-ModernTax-Signature: &lt;hex HMAC-SHA256 of the raw body, keyed with your webh
   <span class="ck">"mcpServers"</span>: {
     <span class="ck">"moderntax"</span>: {
       <span class="ck">"command"</span>: <span class="cs">"npx"</span>,
-      <span class="ck">"args"</span>: [<span class="cs">"mcp-remote"</span>, <span class="cs">"https://portal.moderntax.io/api/mcp"</span>, <span class="cs">"--header"</span>, <span class="cs">"Authorization: Bearer mt_live_txn_yourco_sandbox_xxxxxxxxxxxx"</span>]
+      <span class="ck">"args"</span>: [<span class="cs">"mcp-remote"</span>, <span class="cs">"https://portal.moderntax.io/api/mcp"</span>, <span class="cs">"--header"</span>, <span class="cs">"Authorization:${AUTH_HEADER}"</span>],
+      <span class="ck">"env"</span>: { <span class="ck">"AUTH_HEADER"</span>: <span class="cs">"Bearer mt_live_txn_yourco_sandbox_xxxxxxxxxxxx"</span> }
     }
   }
 }</code></pre>
       </div>
-      <p>For a staging key, use <code>https://staging.portal.moderntax.io/api/mcp</code> instead.</p>
+      <p>The key sits in <code>env</code> and <code>mcp-remote</code> fills in <code>${AUTH_HEADER}</code> itself, so the key never appears in the process list, and the argument has no space for Windows to split. For a staging key, use <code>https://staging.portal.moderntax.io/api/mcp</code> instead.</p>
     </section>
 
     <section class="sec" id="openapi">
