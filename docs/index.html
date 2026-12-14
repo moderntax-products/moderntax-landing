@@ -950,6 +950,7 @@ X-ModernTax-Signature: &lt;hex HMAC-SHA256 of the raw body, keyed with your webh
   }
 }</code></pre>
       </div>
+      <p>VS Code: the same in <code>.vscode/mcp.json</code>, but under <code>"servers"</code> with <code>"type": "http"</code> next to <code>"url"</code>.</p>
       <p>Claude Code: <code>claude mcp add --transport http moderntax https://portal.moderntax.io/api/mcp --header "Authorization: Bearer $MODERNTAX_KEY"</code>. Claude Desktop, which launches local servers only, can bridge through <code>mcp-remote</code>:</p>
       <div class="cb">
         <div class="cb-top"><span class="lbl">claude_desktop_config.json</span><button class="cp">Copy</button></div>
