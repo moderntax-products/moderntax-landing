@@ -117,6 +117,7 @@
   .verb{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.09em;padding:3px 8px;border-radius:5px;flex-shrink:0}
   .verb.post{background:var(--ok-soft);color:var(--ok-ink)}
   .verb.get{background:var(--accent-soft);color:var(--accent-ink)}
+  .verb.put{background:var(--warn-soft);color:var(--warn-ink)}
   .ep .path{font-family:var(--mono);font-size:13.5px;color:var(--ink);font-weight:500;word-break:break-all;min-width:0}
   .ep .live{font-family:var(--mono);font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;padding:2px 7px;border-radius:5px;background:var(--ok-soft);color:var(--ok-ink);margin-left:auto;flex-shrink:0}
 
@@ -391,9 +392,31 @@ Content-Type: application/json    <span class="cm"># or multipart/form-data wher
   -H <span class="cs">"Content-Type: application/json"</span> \
   -d <span class="cs">'{"request_token":"test-001"}'</span></code></pre>
       </div>
+      <h3>C. Tax and accounting firms: your own CAF holder</h3>
+      <p>Lenders send 8821s that name ModernTax as the designee. Tax and accounting firms, and platforms that serve them, usually name the <b>firm's own CAF holder</b> instead, and ModernTax pulls under that authorization. On staging, register each CAF holder once, then send 8821s that name them..</p>
+      <div class="ep"><span class="verb put">PUT</span><span class="path">/api/sandbox/holders</span></div>
+      <div class="cb">
+        <div class="cb-top"><span class="lbl">cURL</span><button class="cp">Copy</button></div>
+        <pre><code>curl -X PUT https://staging.portal.moderntax.io/api/sandbox/holders \
+  -H <span class="cs">"x-api-key: mt_live_txn_yourco_sandbox_xxxxxxxxxxxx"</span> \
+  -H <span class="cs">"Content-Type: application/json"</span> \
+  -d <span class="cs">'{"holders":[{"full_name":"Pat Principal","caf_number":"0412-34567R","address":"100 Firm Way","city":"Pensacola","state":"FL","zip_code":"32501","phone_number":"850-555-0100"}]}'</span></code></pre>
+      </div>
+      <p>The list replaces what's on file; <code>GET</code> returns it. Then add <code>&amp;designee=holder</code> (and <code>&amp;holder_caf=…</code> if you have several) to <code>/api/sandbox/sample-8821</code> for a signed 8821 naming your holder. An 8821 naming one of your registered holders passes <code>designee_is_moderntax</code>; another firm's holder does not. In production, ModernTax sets up your CAF holders from your onboarding sheet.</p>
+
+      <div class="ep"><span class="verb put">PUT</span><span class="path">/api/v1/webhook</span></div>
+      <p>Point completion webhooks at your endpoint (public <code>https</code> only). The first call returns the signing secret once; verify <code>X-ModernTax-Signature</code> (HMAC-SHA256 of the raw body).</p>
+      <div class="cb">
+        <div class="cb-top"><span class="lbl">cURL</span><button class="cp">Copy</button></div>
+        <pre><code>curl -X PUT https://staging.portal.moderntax.io/api/v1/webhook \
+  -H <span class="cs">"x-api-key: mt_live_txn_yourco_sandbox_xxxxxxxxxxxx"</span> \
+  -H <span class="cs">"Content-Type: application/json"</span> \
+  -d <span class="cs">'{"webhook_url":"https://hooks.yourco.com/moderntax"}'</span></code></pre>
+      </div>
+
       <div class="note warn">
         <div class="nt">Staging limits</div>
-        <p>Webhooks are not delivered from staging (outbound calls are blocked there), so poll for results. Monitoring re-pulls are not simulated.</p>
+        <p>Webhooks are delivered from staging to the public <code>https</code> URL you set; every other outbound call (IRS, email to taxpayers, SMS) is blocked. Monitoring re-pulls are not simulated.</p>
       </div>
     </section>
 
