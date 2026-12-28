@@ -598,19 +598,51 @@ signature_vendor:            plaid_idv+pandadoc</code></pre>
       <div class="ep"><span class="verb post">POST</span><span class="path">/api/v1/lenders</span></div>
       <div class="ep"><span class="verb del">DELETE</span><span class="path">/api/v1/lenders?id={lender_id}</span></div>
       <div class="ep"><span class="verb post">POST</span><span class="path">/api/v1/entities/{entity_id}/lender</span></div>
+      <div class="ep"><span class="verb post">POST</span><span class="path">/api/v1/8821/batch</span><span style="font-size:13px;opacity:.7">lender_id column, or one lender_id for the batch</span></div>
+      <div class="ep"><span class="verb post">POST</span><span class="path">/api/intake/transcript</span><span style="font-size:13px;opacity:.7">lender_id per entity or per order</span></div>
+      <h4>1. Add lenders: one at a time or in bulk</h4>
       <div class="cb">
-        <div class="cb-top"><span class="lbl">Add a lender, then name it on an order</span><button class="cp">Copy</button></div>
+        <div class="cb-top"><span class="lbl">One lender</span><button class="cp">Copy</button></div>
         <pre><code>curl -X POST https://portal.moderntax.io/api/v1/lenders \
   -H <span class="cs">"x-api-key: $MT_KEY"</span> -H <span class="cs">"Content-Type: application/json"</span> \
   -d <span class="cs">'{"name":"First Community Bank","address_line":"1 Main St","city":"Austin","state":"TX","zip":"78701"}'</span>
-<span class="cc"># → 201 { "lender": { "id": "uuid", ... }, "created": true }</span>
-
-curl -X POST https://portal.moderntax.io/api/v1/entities/$ENTITY_ID/lender \
+<span class="cc"># → 201 { "lender": { "id": "uuid", "name": "First Community Bank", ... }, "created": true }</span></code></pre>
+      </div>
+      <div class="cb">
+        <div class="cb-top"><span class="lbl">Many lenders (up to 500): a JSON array or CSV text</span><button class="cp">Copy</button></div>
+        <pre><code>curl -X POST https://portal.moderntax.io/api/v1/lenders \
   -H <span class="cs">"x-api-key: $MT_KEY"</span> -H <span class="cs">"Content-Type: application/json"</span> \
-  -d <span class="cs">'{"lender_id":"-d <span class="cs">'{"lender_id":"uuid"}'</span>   <span class="cc"># orlt;lender.id-d <span class="cs">'{"lender_id":"uuid"}'</span>   <span class="cc"># orgt;"}'</span>   <span class="cc"># or {"lender":{name, address_line, city, state, zip}}</span>
+  -d <span class="cs">'{"lenders":[{"name":"First Community Bank","address_line":"1 Main St","city":"Austin","state":"TX","zip":"78701"},
+               {"name":"Harbor National Bank","address_line":"200 Bay Rd","city":"Tampa","state":"FL","zip":"33602","phone":"813-555-0100"}]}'</span>
+<span class="cc"># or -d '{"csv":"name,address,city,state,zip,phone,fax\nFirst Community Bank,1 Main St,Austin,TX,78701,,"}'</span>
+<span class="cc"># → 201 { "results": [{ "index": 0, "ok": true, "lender": {...}, "created": true }, ...], "created": 2, "updated": 0, "rejected": 0 }</span></code></pre>
+      </div>
+      <p>Each row succeeds or fails on its own; a rejected row has <code>ok: false</code> and an <code>error</code>. A lender whose name is already on the list is updated, not duplicated. Managers can do the same in the portal on the <strong>Lenders</strong> page: add one bank, paste many (one per line), or upload a CSV.</p>
+      <h4>2. Name the lender when you place the order</h4>
+      <p>Pass <code>lender_id</code> (the lender's <code>id</code> or its exact name) and every 8821 generated for that order names the bank on page 2. No second step.</p>
+      <div class="cb">
+        <div class="cb-top"><span class="lbl">Order with a lender of record</span><button class="cp">Copy</button></div>
+        <pre><code>curl -X POST https://portal.moderntax.io/api/intake/transcript \
+  -H <span class="cs">"x-api-key: $MT_KEY"</span> -H <span class="cs">"Content-Type: application/json"</span> \
+  -d <span class="cs">'{"request_token":"LN-1001","lender_id":"First Community Bank",
+       "entities":[{"entity_name":"Acme LLC","tid":"12-3456789","tid_kind":"EIN","form_type":"1120S","years":["2023","2024","2025"],
+                    "lender_id":"uuid-of-another-lender"}]}'</span>
+<span class="cc"># order-level lender_id applies to every entity; an entity's own lender_id (or a new "lender": {...}) wins</span>
+
+<span class="cc"># CSV batch: a lender_id column per row, or ?lender_id=... for the whole batch</span>
+curl -X POST <span class="cs">"https://portal.moderntax.io/api/v1/8821/batch?lender_id=First%20Community%20Bank"</span> \
+  -H <span class="cs">"x-api-key: $MT_KEY"</span> -H <span class="cs">"Content-Type: text/csv"</span> --data-binary @borrowers.csv</code></pre>
+      </div>
+      <p>An unknown <code>lender_id</code> is rejected (400 on the order, or that row rejected in a batch) so an 8821 never goes out naming the wrong bank. In the portal, processors pick the bank from the <strong>Lender of record</strong> list on the new-order form, or add a <code>lender</code> column to their CSV upload.</p>
+      <h4>3. The bank is known only after ordering</h4>
+      <div class="cb">
+        <div class="cb-top"><span class="lbl">Name the lender on an existing order</span><button class="cp">Copy</button></div>
+        <pre><code>curl -X POST https://portal.moderntax.io/api/v1/entities/$ENTITY_ID/lender \
+  -H <span class="cs">"x-api-key: $MT_KEY"</span> -H <span class="cs">"Content-Type: application/json"</span> \
+  -d <span class="cs">'{"lender_id":"uuid"}'</span>   <span class="cc"># or {"lender":{"name","address_line","city","state","zip"}}</span>
 <span class="cc"># → 200 { "ok": true, "mode": "stamped" | "second_8821", "entity_id": "…", "lender": {...}, "second_entity_id"?: "…", "price"?: 19.99 }</span></code></pre>
       </div>
-      <p>The lender list is unlimited and shared by your organization's portal users and API keys. <code>GET /api/v1/8821?entity_id=…</code> returns the 8821 with the lender on page 2. Removing a lender does not change orders that already name it.</p>
+      <p>The lender list is unlimited and shared by your organization's portal users and API keys. <code>GET /api/v1/8821?entity_id=…</code> returns the 8821 with the lender on page 2. Removing a lender (<code>DELETE /api/v1/lenders?id=…</code>) does not change orders that already name it.</p>
 
       <h3>B. Let ModernTax collect the signature</h3>
       <div class="ep"><span class="verb post">POST</span><span class="path">/api/intake/8821</span></div>
