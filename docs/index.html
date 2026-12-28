@@ -625,7 +625,7 @@ signature_vendor:            plaid_idv+pandadoc</code></pre>
         <pre><code>curl -X POST https://portal.moderntax.io/api/intake/transcript \
   -H <span class="cs">"x-api-key: $MT_KEY"</span> -H <span class="cs">"Content-Type: application/json"</span> \
   -d <span class="cs">'{"request_token":"LN-1001","lender_id":"First Community Bank",
-       "entities":[{"entity_name":"Acme LLC","tid":"12-3456789","tid_kind":"EIN","form_type":"1120S","years":["2023","2024","2025"],
+       "entities":[{"entity_name":"Acme LLC","tid":"12-3456789","tid_kind":"EIN","form_type":"1120S","years":["2023","2024","2025"],"fiscal_year_end_month":12,
                     "lender_id":"uuid-of-another-lender"}]}'</span>
 <span class="cc"># order-level lender_id applies to every entity; an entity's own lender_id (or a new "lender": {...}) wins</span>
 
