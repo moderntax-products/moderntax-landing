@@ -603,11 +603,11 @@ signature_vendor:            plaid_idv+pandadoc</code></pre>
         <pre><code>curl -X POST https://portal.moderntax.io/api/v1/lenders \
   -H <span class="cs">"x-api-key: $MT_KEY"</span> -H <span class="cs">"Content-Type: application/json"</span> \
   -d <span class="cs">'{"name":"First Community Bank","address_line":"1 Main St","city":"Austin","state":"TX","zip":"78701"}'</span>
-<span class="cc"># → 201 { "lender": { "lender_id": "uuid", ... }, "created": true }</span>
+<span class="cc"># → 201 { "lender": { "id": "uuid", ... }, "created": true }</span>
 
 curl -X POST https://portal.moderntax.io/api/v1/entities/$ENTITY_ID/lender \
   -H <span class="cs">"x-api-key: $MT_KEY"</span> -H <span class="cs">"Content-Type: application/json"</span> \
-  -d <span class="cs">'{"lender_id":"uuid"}'</span>   <span class="cc"># or {"lender":{name, address_line, city, state, zip}}</span>
+  -d <span class="cs">'{"lender_id":"-d <span class="cs">'{"lender_id":"uuid"}'</span>   <span class="cc"># orlt;lender.id-d <span class="cs">'{"lender_id":"uuid"}'</span>   <span class="cc"># orgt;"}'</span>   <span class="cc"># or {"lender":{name, address_line, city, state, zip}}</span>
 <span class="cc"># → 200 { "ok": true, "mode": "stamped" | "second_8821", "entity_id": "…", "lender": {...}, "second_entity_id"?: "…", "price"?: 19.99 }</span></code></pre>
       </div>
       <p>The lender list is unlimited and shared by your organization's portal users and API keys. <code>GET /api/v1/8821?entity_id=…</code> returns the 8821 with the lender on page 2. Removing a lender does not change orders that already name it.</p>
