@@ -118,6 +118,7 @@
   .verb.post{background:var(--ok-soft);color:var(--ok-ink)}
   .verb.get{background:var(--accent-soft);color:var(--accent-ink)}
   .verb.put{background:var(--warn-soft);color:var(--warn-ink)}
+  .verb.del{background:var(--danger-soft);color:var(--danger)}
   .ep .path{font-family:var(--mono);font-size:13.5px;color:var(--ink);font-weight:500;word-break:break-all;min-width:0}
   .ep .live{font-family:var(--mono);font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;padding:2px 7px;border-radius:5px;background:var(--ok-soft);color:var(--ok-ink);margin-left:auto;flex-shrink:0}
 
@@ -248,6 +249,7 @@
       <h5>Transcript API</h5>
       <a href="#submit"><span class="m">POST</span>Submit a request</a>
       <a href="#authorize"><span class="m">POST</span>Authorization (8821)</a>
+      <a href="#lender-of-record"><span class="m">POST</span>Lender of record</a>
       <a href="#poll"><span class="m">GET</span>Poll for results</a>
       <a href="#schemas"><span class="m">GET</span>Response schemas</a>
       <a href="#structured"><span class="m">GET</span>Structured JSON</a>
@@ -589,6 +591,26 @@ signature_vendor:            plaid_idv+pandadoc</code></pre>
         </table>
       </div>
       <p>Warnings (accepted and reported back): <code>pdf_text_readable</code> (an image-only scan, so the text checks could not run) and <code>signature_vendor_named</code>. Recognised audit trails: DocuSign Certificate of Completion, Dropbox Sign (HelloSign) audit trail, PandaDoc signing certificate, Adobe Acrobat Sign audit report, and generic e-signature certificates.</p>
+
+      <h3 id="lender-of-record">Lender of record (8821 page 2)</h3>
+      <p>Lending service providers that place loans with several banks can name the funding bank on page 2 of each 8821. Keep a list of banks, then name one on an order whenever you know it. Before the 8821 is signed, the bank is added to page 2 of that 8821 (<code>mode: "stamped"</code>). After it is signed, a second 8821 naming the bank is opened for signature and billed at the reorder rate (<code>mode: "second_8821"</code>).</p>
+      <div class="ep"><span class="verb get">GET</span><span class="path">/api/v1/lenders</span></div>
+      <div class="ep"><span class="verb post">POST</span><span class="path">/api/v1/lenders</span></div>
+      <div class="ep"><span class="verb del">DELETE</span><span class="path">/api/v1/lenders?id={lender_id}</span></div>
+      <div class="ep"><span class="verb post">POST</span><span class="path">/api/v1/entities/{entity_id}/lender</span></div>
+      <div class="cb">
+        <div class="cb-top"><span class="lbl">Add a lender, then name it on an order</span><button class="cp">Copy</button></div>
+        <pre><code>curl -X POST https://portal.moderntax.io/api/v1/lenders \
+  -H <span class="cs">"x-api-key: $MT_KEY"</span> -H <span class="cs">"Content-Type: application/json"</span> \
+  -d <span class="cs">'{"name":"First Community Bank","address_line":"1 Main St","city":"Austin","state":"TX","zip":"78701"}'</span>
+<span class="cc"># → 201 { "lender": { "lender_id": "uuid", ... }, "created": true }</span>
+
+curl -X POST https://portal.moderntax.io/api/v1/entities/$ENTITY_ID/lender \
+  -H <span class="cs">"x-api-key: $MT_KEY"</span> -H <span class="cs">"Content-Type: application/json"</span> \
+  -d <span class="cs">'{"lender_id":"uuid"}'</span>   <span class="cc"># or {"lender":{name, address_line, city, state, zip}}</span>
+<span class="cc"># → 200 { "ok": true, "mode": "stamped" | "second_8821", "entity_id": "…", "lender": {...}, "second_entity_id"?: "…", "price"?: 19.99 }</span></code></pre>
+      </div>
+      <p>The lender list is unlimited and shared by your organization's portal users and API keys. <code>GET /api/v1/8821?entity_id=…</code> returns the 8821 with the lender on page 2. Removing a lender does not change orders that already name it.</p>
 
       <h3>B. Let ModernTax collect the signature</h3>
       <div class="ep"><span class="verb post">POST</span><span class="path">/api/intake/8821</span></div>
