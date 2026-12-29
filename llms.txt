@@ -34,6 +34,7 @@ The API and customer portal run at https://portal.moderntax.io. This site (moder
 ## Rules an agent should know
 
 - Every order needs a signed Form 8821 naming ModernTax as designee; without it the order waits and nothing goes to the IRS
+- LSPs serving multiple funding banks can maintain a lender list (`GET/POST/DELETE /api/v1/lenders`), pass `lender_id` on `POST /api/intake/transcript` or `POST /api/v1/8821/batch`, or assign a bank later via `POST /api/v1/entities/{entity_id}/lender` (page 2 stamped before signing; second 8821 opened for signature after signing)
 - `fiscal_year_end_month` is required for 1120, 1120S and 1065 (12 = calendar year)
 - 1040 goes with an SSN; 1065, 1120, 1120S and 941 go with an EIN
 - Responses never return a full TIN
