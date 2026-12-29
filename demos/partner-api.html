@@ -589,7 +589,7 @@
       caption: 'Poll with your own token — no ID mapping to store.',
       narration: 'To check on it, you GET the same endpoint with the token you chose. That means you never have to store a mapping between your loan numbers and our IDs.',
       onscreen: 'GET poll, completed',
-      render: () => term('GET /api/intake/transcript?request_token=loan-40112', code(`{
+      render: () => term('GET /api/intake/transcript?token=loan-40112', code(`{
   "request_id": "loan-40112",
   "status": "completed",
   "completed_at": "2026-08-21T16:44:03.017Z",

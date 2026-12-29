@@ -634,7 +634,7 @@ signature_vendor:            plaid_idv+pandadoc</code></pre>
 curl -X POST <span class="cs">"https://portal.moderntax.io/api/v1/8821/batch?lender_id=First%20Community%20Bank"</span> \
   -H <span class="cs">"x-api-key: $MT_KEY"</span> -H <span class="cs">"Content-Type: text/csv"</span> --data-binary @borrowers.csv</code></pre>
       </div>
-      <p>An unknown <code>lender_id</code> is rejected (400 on the order, or that row rejected in a batch) so an 8821 never goes out naming the wrong bank. In the portal, processors pick the bank from the <strong>Lender of record</strong> list on the new-order form, or add a <code>lender</code> column to their CSV upload.</p>
+      <p>An unknown <code>lender_id</code> is rejected (<code>404</code> on the order, or that row rejected in a batch) so an 8821 never goes out naming the wrong bank. In the portal, processors pick the bank from the <strong>Lender of record</strong> list on the new-order form, or add a <code>lender</code> column to their CSV upload.</p>
       <h4>3. The bank is known only after ordering</h4>
       <div class="cb">
         <div class="cb-top"><span class="lbl">Name the lender on an existing order</span><button class="cp">Copy</button></div>
@@ -864,7 +864,7 @@ curl -X POST <span class="cs">"https://portal.moderntax.io/api/v1/8821/batch?len
   -H <span class="cs">"x-api-key: $MT_KEY"</span> -H <span class="cs">"Content-Type: application/json"</span> \
   -d <span class="cs">'{"request_token":"LN-1002","expedite":true,
        "entities":[{"entity_name":"Acme LLC","tid":"12-3456789","tid_kind":"EIN","form_type":"1120S","years":["2023","2024","2025"],"fiscal_year_end_month":12}]}'</span>
-<span class="cc"># GET /api/intake/transcript?request_token=LN-1002 → each entity has "expedited": true</span></code></pre>
+<span class="cc"># GET /api/intake/transcript?token=LN-1002 → each entity has "expedited": true</span></code></pre>
       </div>
       <p>In the portal, check <strong>Expedite this order</strong> on the new-order form, or the <strong>Expedite</strong> column on a CSV upload.</p>
     </section>
